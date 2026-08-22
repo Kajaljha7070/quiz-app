@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz App</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+  <div class="quiz-container">
+
+    <div class="quiz-header">
+      <h1>General Knowledge Quiz</h1>
+      <p>Question {{ qnum }} of {{ total }}</p>
+    </div>
+
+    <div class="progress-bar">
+      <div class="progress {{ progress_class }}"></div>
+    </div>
+
+    <h2 class="question">{{ question }}</h2>
+
+    {% if not feedback %}
+
+      <form action="{{ url_for('check') }}" method="POST">
+        <div class="options">
+          {% for option in options %}
+            <label class="option-label">
+              <input type="radio" name="option" value="{{ option }}" required>
+              {{ option }}
+            </label>
+          {% endfor %}
+        </div>
+
+        <div class="btn-row">
+          <button type="submit" class="submit-btn">Submit Answer</button>
+        </div>
+      </form>
+
+    {% else %}
+
+      <div class="options">
+        {% for option in options %}
+          <div class="option-label
+            {% if option == correct_answer %}correct-option{% endif %}
+            {% if option == selected and feedback == 'wrong' %}wrong-option{% endif %}">
+            {{ option }}
+          </div>
+        {% endfor %}
+      </div>
+
+      <p class="result-msg {% if feedback == 'correct' %}correct-text{% else %}wrong-text{% endif %}">
+        {{ message }}
+      </p>
+
+      <form action="{{ url_for('next_question') }}" method="POST">
+        <div class="btn-row">
+          <button type="submit" class="next-btn">
+            {% if qnum == total %}Finish Quiz{% else %}Next Question{% endif %}
+          </button>
+        </div>
+      </form>
+
+    {% endif %}
+
+  </div>
+
+</body>
+</html>

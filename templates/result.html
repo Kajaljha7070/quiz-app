@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz Result</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+  <div class="quiz-container">
+    <div class="score-card">
+      <h2>Quiz Completed!</h2>
+      <p class="final-score">You scored {{ score }} out of {{ total }}</p>
+      <a href="{{ url_for('home') }}"><button class="submit-btn">Play Again</button></a>
+    </div>
+  </div>
+
+</body>
+</html>
